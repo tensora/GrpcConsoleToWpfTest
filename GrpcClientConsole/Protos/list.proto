@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcShared";
+
+package list;
+
+service ListProvider {
+  rpc GetList (ListRequest) returns (ListResponse);
+}
+
+message ListRequest {
+  int32 count = 1;
+  string listName = 2;
+}
+
+message Item {
+  int32 year = 1;
+  string color = 2;
+}
+
+message ListResponse {
+  repeated Item items = 1;
+}
